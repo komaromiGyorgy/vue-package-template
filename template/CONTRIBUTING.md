@@ -19,7 +19,7 @@ npx playwright install --only-shell chromium
 1. Commit your changes.
 2. Run `npm version patch`. Use `minor` if there is something new, and `major` if somebody has to change their code.
 3. Run `git push --follow-tags`. GitHub checks the package again and uploads it to npm, but nobody can install it yet.
-4. Approve it with `npm stage approve`, or under "Staged Packages" on npmjs.com.
+4. Run `npm stage list`, and then `npm stage approve` with the id from that list. You can also approve it on npmjs.com, under "Staged Packages".
 
 The first version needs a few steps more. They're in the guides of the template that this package started from:
 

@@ -1,6 +1,6 @@
 # package.json, line by line
 
-This is the part that your users get to feel. The commands under `scripts` are only for you.
+Your users depend on these lines. The commands under `scripts` are only for you.
 
 ```json
 {
@@ -24,7 +24,7 @@ This is the part that your users get to feel. The commands under `scripts` are o
 |---|---|---|
 | `type` | Says that your `.js` files are ES modules | Node can't load your package |
 | `exports` | Lists what people can import. The rest is private, so you can rename it any time | `"./style.css" is not exported` |
-| `files` | Lists what goes into the package. README, LICENSE and package.json always do | They get your tests, but not your component |
+| `files` | Lists what goes into the package. README, LICENSE and package.json always do | Without it, they get your tests, but not your component |
 | `sideEffects` | Lets bundlers like Vite leave out the components that nobody uses, but never the CSS | With `false`, webpack leaves out the CSS too |
 | `peerDependencies` | Says which Vue your users need, and that it's theirs | Two Vues in one app, and your component breaks |
 | `repository` | Has to be your repository on GitHub | npm refuses the release |

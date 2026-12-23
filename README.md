@@ -38,7 +38,7 @@ You need [Node](https://nodejs.org) 22.13 or newer, git, and a GitHub account.
    npx playwright install --only-shell chromium
    ```
 
-   npm may warn you about vulnerabilities. They're in a helper of the test tools, and nothing of that goes into your package.
+   npm may warn you about vulnerabilities. They're in a helper of the test tools, and nothing of that goes into your package. To be sure, run `npm audit --omit=dev`. That has to find 0.
 
 3. **Make it yours.** This asks for the name, one sentence about it, your own name and the repository. It writes them everywhere, and deletes what only the template needs.
 
