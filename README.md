@@ -30,7 +30,7 @@ One of them really happened to me. I had promised that the template works with V
 
 You need [Node](https://nodejs.org) 22.13 or newer, git, and a GitHub account.
 
-1. **Make a repository.** Click **Use this template** at the top of this page, then **Create a new repository**. Give it the name of your package.
+1. **Make a repository.** [This link](https://github.com/new?template_name=vue-package-template&template_owner=komaromiGyorgy) opens GitHub, with the template already chosen. Give it the name of your package.
 
 2. **Get it on your computer.** The last line downloads a small Chromium for the tests, about 120 MB.
 
