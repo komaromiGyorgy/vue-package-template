@@ -1,0 +1,56 @@
+# Tests the template itself. "npm run setup" deletes this file.
+name: Template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Makes the mistakes from docs/mistakes.md, and follows the recipes from docs/change-it.md.
+  test:
+    if: github.repository == 'komaromiGyorgy/vue-package-template'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/4, 2/4, 3/4, 4/4]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - run: npm run test:template -- --part=${{ matrix.part }}
+
+  # Makes a new package from the template, like you would.
+  setup:
+    if: github.repository == 'komaromiGyorgy/vue-package-template'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - run: npm install
+      - run: npx playwright install --only-shell chromium
+      - run: npm run setup -- --name "@somebody/stars" --description "Stars to rate things with" --author "Somebody Else" --repository somebody/stars
+      - name: Nothing of the template is left
+        shell: bash
+        run: |
+          if grep -rIl --exclude-dir=node_modules --exclude-dir=.git -e 'vue-package-template"' -e 'György' .; then exit 1; fi
+          git status --short
+      - run: npm ci
+      - run: npm run check

@@ -1,0 +1,107 @@
+# vue-package-template
+
+A starting point for your own Vue component on npm. It has the build, the tests and the release, and a guide for each step.
+
+One thing is different here: **your README is a test.** Before you publish, `npm run test:package` packs your package, installs it in an empty project, and builds a small app from the example in your README. The app runs on a server first, like in Nuxt, and then in a real browser. So you see what your users will see:
+
+```
+✓ pack     my-package-1.2.0.tgz, installed in an empty project with Vue 3.5.2
+✓ files    7 files, and all of them belong there
+✓ vue      only one, and it is the one from the app
+✓ types    right, for bundlers and for Node
+✗ server   ReferenceError: window is not defined
+           There is no browser on a server. Move that code into onMounted().
+
+Do not publish this yet.
+```
+
+The normal tests of this component were all green.
+
+I broke the template in 15 ways like this, one at a time. Lint, types and tests noticed 3 of them. The other 12 only showed up in the small app. [Here are all 15](docs/mistakes.md), with what your users would get.
+
+One of them was my own. I had promised that the template works with Vue 3.5.0, and the check said no: the types need 3.5.2.
+
+## Make your package
+
+You need [Node](https://nodejs.org) 22.13 or newer, git, and a GitHub account.
+
+1. **Make a repository.** Click **Use this template** at the top of this page, then **Create a new repository**. Give it the name of your package.
+
+2. **Get it on your computer.** The last line downloads a small Chromium for the tests, about 120 MB.
+
+   ```sh
+   git clone https://github.com/you/your-package
+   cd your-package
+   npm install
+   npx playwright install --only-shell chromium
+   ```
+
+3. **Make it yours.** This asks for a name, one sentence about it, and who you are. It writes that everywhere, and deletes what only the template needs.
+
+   ```sh
+   npm run setup
+   ```
+
+4. **Write your component** in `src/`. This opens a small page with it, and the page changes while you type:
+
+   ```sh
+   npm run dev
+   ```
+
+5. **Check everything.** GitHub does the same for every push.
+
+   ```sh
+   npm run check
+   ```
+
+6. **Publish it.** [This guide](docs/publish.md) goes from your npm account to your second version.
+
+## What's in it
+
+One small component, so you can see how things fit together. Delete it when you have your own.
+
+<img src="docs/star-rating.png" width="360" alt="How was the soup? Three of five stars are chosen.">
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { StarRating } from 'vue-package-template'
+import 'vue-package-template/style.css'
+
+const stars = ref(3)
+</script>
+
+<template>
+  <StarRating v-model="stars" label="How was the soup?" />
+</template>
+```
+
+And these tools. Each command is here because it notices a mistake that the others miss:
+
+| Command | Tool | Notices, for example |
+|---|---|---|
+| `npm run lint` | [ESLint, with Vue's own rules](https://eslint.vuejs.org) | that you change an object that came in as a prop |
+| `npm run types` | [vue-tsc](https://github.com/vuejs/language-tools) | that you put `undefined` where you promise a number |
+| `npm test` | [Vitest, in a real Chromium](https://vitest.dev/guide/browser/) | that nobody can use it with the keyboard |
+| `npm run test:package` | [one file](scripts/test-package.mjs), made for this | everything that's only wrong after you publish |
+
+`npm run check` runs all four. [Vite](https://vite.dev/guide/build#library-mode) builds the package.
+
+## The guides
+
+- **[A component for other people](docs/component.md)**: props, events, styles, ids, servers and keyboards.
+- **[Publish it](docs/publish.md)**: the first version by hand, and every later one from GitHub, without a token.
+- **[package.json, line by line](docs/package-json.md)**: what each line does, and what happens without it.
+- **[15 mistakes](docs/mistakes.md)**: what your users get, and who notices.
+- **[Change it](docs/change-it.md)**: a second component, a composable, Prettier, TypeScript 7. Also why some of it isn't in here.
+
+## Good to know
+
+- It's for Vue 3.5.2 and newer.
+- It uses TypeScript 6. Vue's type checker doesn't work with TypeScript 7 yet. For your users it makes no difference.
+- The release goes the way [npm's docs](https://docs.npmjs.com/trusted-publishers) describe it. I tested it up to the upload, but I haven't published a real package with it yet.
+- GitHub tests the template on Linux, Windows and macOS.
+
+Claude Code wrote most of it, and I decided what goes in. The license is MIT, and `npm run setup` puts your name there, because the package is yours.
+
+No Vue? Then you want [ts-package-template](https://github.com/komaromiGyorgy/ts-package-template).

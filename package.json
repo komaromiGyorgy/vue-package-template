@@ -1,0 +1,59 @@
+{
+  "name": "vue-package-template",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A starting point for Vue component packages, where the README is a test",
+  "keywords": [
+    "vue"
+  ],
+  "license": "MIT",
+  "author": "György Komáromi",
+  "homepage": "https://github.com/komaromiGyorgy/vue-package-template#readme",
+  "bugs": "https://github.com/komaromiGyorgy/vue-package-template/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/komaromiGyorgy/vue-package-template.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.2"
+  },
+  "scripts": {
+    "setup": "node template/setup.mjs",
+    "dev": "vite playground --config vite.config.ts",
+    "check": "npm run lint && npm run types && npm test && npm run test:package",
+    "lint": "eslint . --max-warnings 0",
+    "types": "vue-tsc",
+    "test": "vitest run",
+    "test:package": "node scripts/test-package.mjs",
+    "prebuild": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/fix-types.mjs",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check",
+    "test:template": "node template/test-template.mjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "playwright": "^1.66.1",
+    "typescript": "~6.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "vitest-browser-vue": "^3.1.0",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.4"
+  }
+}
