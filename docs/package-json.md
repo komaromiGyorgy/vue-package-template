@@ -57,4 +57,4 @@ For the first two, also add it to `external` in vite.config.ts. Otherwise Vite c
 
 - **`vite.config.ts`** is for the build, the playground and the tests.
 - **`tsconfig.json`** checks your code. **`tsconfig.build.json`** writes the types.
-- **`.npmrc`** makes npm wait: it only installs versions that are at least a week old. When somebody hacks a package, the bad version is usually gone by then, [in 8 of 10 attacks](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns). npm knows this setting since version 11.10.
+- **`.npmrc`** makes npm wait: it only installs versions that are at least a week old. When somebody hacks a package, the bad version is usually gone by then, [in 8 of 10 attacks](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns). npm knows this setting since version 11.10. If you need a newer version right away, for example because it fixes a security problem, add `--min-release-age=0` to `npm install`.
