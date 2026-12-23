@@ -44,7 +44,7 @@ const MISTAKES = [
   },
   {
     name: "Vue is in your package, because it isn't `external`",
-    users: "The component doesn't react any more",
+    users: "`Cannot read properties of null (reading 'ce')`",
     noticed: ['test:package'],
     change: (edit) => edit('vite.config.ts', (code) => code.replace("external: ['vue']", 'external: []')),
   },
@@ -70,13 +70,14 @@ const MISTAKES = [
   },
   {
     name: 'You make an id with `Math.random()`',
-    users: '`Hydration` warnings, and labels that point nowhere',
+    users: 'A `Hydration` error on every page load',
     noticed: ['test:package'],
     change: (edit) =>
       edit(COMPONENT, (code) =>
         code
           .replace("import { useId } from 'vue'\n", '')
-          .replace('const name = useId()', 'const name = String(Math.random())'),
+          .replace('const name = useId()', 'const name = String(Math.random())')
+          .replace('<legend class', '<legend :id="name" class'),
       ),
   },
   {

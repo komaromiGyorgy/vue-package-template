@@ -8,10 +8,10 @@ I took the template and made one mistake at a time. After each one I ran the fou
 | You change an object that came in as a prop | Their data changes, and they don't know why | `lint` |
 | You put `undefined` where your types promise a number | Their code breaks on something that can't happen | `types` |
 | You hide an input with `display: none` | Nobody can use it with the keyboard | `test` |
-| Vue is in your package, because it isn't `external` | The component doesn't react any more | `test:package` |
+| Vue is in your package, because it isn't `external` | `Cannot read properties of null (reading 'ce')` | `test:package` |
 | Vue is in `dependencies` | The same, if they have another version | `test:package` |
 | You use `window` outside of `onMounted` | An error page in Nuxt: `window is not defined` | `test:package` |
-| You make an id with `Math.random()` | `Hydration` warnings, and labels that point nowhere | `test:package` |
+| You make an id with `Math.random()` | A `Hydration` error on every page load | `test:package` |
 | `sideEffects` is `false` | No styles, if they build with webpack | `test:package` |
 | The README doesn't import the CSS | No styles at all | `test:package` |
 | `exports` doesn't name the CSS | `"./style.css" is not exported` | `test:package` |

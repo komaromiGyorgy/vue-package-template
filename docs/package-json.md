@@ -26,7 +26,7 @@ This is the part that your users get to feel. The commands under `scripts` are o
 | `exports` | Lists what people can import. The rest is private, so you can rename it any time | `"./style.css" is not exported` |
 | `files` | Lists what goes into the package. README, LICENSE and package.json always do | They get your tests, but not your component |
 | `sideEffects` | Lets bundlers leave out the components that nobody uses, but never the CSS | With `false`, webpack leaves out the CSS too |
-| `peerDependencies` | Says which Vue your users need, and that it's theirs | Two Vues in one app, and your component doesn't react |
+| `peerDependencies` | Says which Vue your users need, and that it's theirs | Two Vues in one app, and your component breaks |
 | `repository` | Has to be your repository on GitHub | npm refuses the release |
 
 **You don't see a line for the types.** TypeScript finds them on its own, because `dist/index.d.ts` is next to `dist/index.js`.

@@ -9,7 +9,7 @@ import { execFile } from 'node:child_process'
 import { access, mkdtemp, readdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, sep } from 'node:path'
-import { styleText } from 'node:util'
+import { stripVTControlCharacters, styleText } from 'node:util'
 import { chromium } from 'playwright'
 import { build } from 'vite'
 
@@ -103,7 +103,7 @@ async function listFiles() {
   return `${files.length} files, and all of them belong there`
 }
 
-/** With a second Vue in the app, your component stands still: the app does not notice when its state changes. */
+/** With a second Vue in the app, your component does not find the app that it is in, and breaks. */
 async function findVue() {
   const root = join(project, 'node_modules', pkg.name)
   if (
@@ -279,7 +279,7 @@ async function buildApp(options) {
   try {
     await build({ root: project, configFile: false, logLevel: 'silent', plugins: [vue()], define, build: options })
   } catch (error) {
-    const lines = error.message
+    const lines = stripVTControlCharacters(error.message)
       .replaceAll(`${project}${sep}`, '')
       .split('\n')
       .map((line) => line.trim())

@@ -36,6 +36,8 @@ You need [Node](https://nodejs.org) 22.13 or newer, git, and a GitHub account.
    npx playwright install --only-shell chromium
    ```
 
+   npm may warn you about vulnerabilities. They're in a helper of the test tools, and nothing of that goes into your package.
+
 3. **Make it yours.** This asks for a name, one sentence about it, and who you are. It writes that everywhere, and deletes what only the template needs.
 
    ```sh
@@ -97,7 +99,7 @@ And these tools. Each command is here because it notices a mistake that the othe
 
 ## Good to know
 
-- It's for Vue 3.5.2 and newer.
+- It's for Vue 3.5.2 and newer. I also tried the example in a real Nuxt 4.7 app.
 - It uses TypeScript 6. Vue's type checker doesn't work with TypeScript 7 yet. For your users it makes no difference.
 - The release goes the way [npm's docs](https://docs.npmjs.com/trusted-publishers) describe it. I tested it up to the upload, but I haven't published a real package with it yet.
 - GitHub tests the template on Linux, Windows and macOS.

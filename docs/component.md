@@ -56,7 +56,7 @@ Your users import the CSS once: `import 'your-package/style.css'`. Say it in you
 
 ## Ids
 
-`useId()` gives you an id that's the same on the server and in the browser. With `Math.random()` or a counter it can be another one on each side, and then a label points at nothing.
+`useId()` gives you an id that's the same on the server and in the browser. With `Math.random()` you get another one on each side, and Vue complains about it on every page load.
 
 ## No browser on the server
 
