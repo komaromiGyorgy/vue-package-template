@@ -3,6 +3,23 @@
 I took the template and made one mistake at a time. After each one I ran the four commands, and wrote down who noticed.
 
 <!-- table -->
+| The mistake | What your users get | Who notices |
+|---|---|---|
+| You change an object that came in as a prop | Their data changes, and they don't know why | `lint` |
+| You put `undefined` where your types promise a number | Their code breaks on something that can't happen | `types` |
+| You hide an input with `display: none` | Nobody can use it with the keyboard | `test` |
+| Vue is in your package, because it isn't `external` | The component doesn't react any more | `test:package` |
+| Vue is in `dependencies` | The same, if they have another version | `test:package` |
+| You use `window` outside of `onMounted` | An error page in Nuxt: `window is not defined` | `test:package` |
+| You make an id with `Math.random()` | `Hydration` warnings, and labels that point nowhere | `test:package` |
+| `sideEffects` is `false` | No styles, if they build with webpack | `test:package` |
+| The README doesn't import the CSS | No styles at all | `test:package` |
+| `exports` doesn't name the CSS | `"./style.css" is not exported` | `test:package` |
+| A style for `legend`, without `scoped` | Every other `<legend>` on their page changes too | `test:package` |
+| The types say `./StarRating.vue` | All types are `any`, if they use "nodenext" | `test:package` |
+| You promise an older Vue than your types need | All types are `any` | `test:package` |
+| `files` is missing in package.json | They get your tests, but not your component | `test:package` |
+| You rename a prop, and the README shows the old name | They copy an example that doesn't work | `test:package` |
 <!-- end -->
 
 If TypeScript notices something, the package can't be built either. So `test:package` stops there too.

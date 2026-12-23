@@ -89,6 +89,7 @@ async function listFiles() {
         .slice(root.length + 1)
         .replaceAll('\\', '/'),
     )
+    .filter((file) => !file.startsWith('node_modules/'))
   const extra = files.filter(
     (file) =>
       !/^(dist\/|package\.json$|(readme|licen[cs]e|changelog)(\.\w+)?$)/i.test(file) || /\.(test|spec)\./.test(file),
@@ -97,6 +98,8 @@ async function listFiles() {
     throw new Error(
       `These are not for your users: ${extra.join(', ')}\n"files" in package.json says what goes into the package.`,
     )
+  if (pkg.sideEffects === false && files.some((file) => file.endsWith('.css')))
+    throw new Error('"sideEffects": false tells webpack that it can leave out your CSS. Write ["**/*.css"] there.')
   return `${files.length} files, and all of them belong there`
 }
 
@@ -148,7 +151,14 @@ async function saveApp() {
   )
   await save(
     'server.js',
-    `import { createSSRApp } from 'vue'\nimport { renderToString } from 'vue/server-renderer'\nimport App from './App.vue'\nconsole.log(await renderToString(createSSRApp(App)))\n`,
+    // Without the errorHandler, Vue only logs an error and renders the rest of the page.
+    `import { createSSRApp } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import App from './App.vue'
+const app = createSSRApp(App)
+app.config.errorHandler = (error) => { console.error(error); process.exit(1) }
+console.log(await renderToString(app))
+`,
   )
   await save(
     'client.js',
@@ -192,20 +202,18 @@ async function checkTypes() {
 
 /** Builds the app for a server, and renders it there. */
 async function renderOnServer() {
-  await build({ ...viteConfig(), build: { ssr: 'server.js', outDir: 'server' } })
+  await buildApp({ ssr: 'server.js', outDir: 'server' })
   html = (await node('server/server.js')).trim()
   return 'renders the example'
 }
 
 /** Builds the app for browsers, and opens the page that came from the server. */
 async function openInBrowser() {
-  await build({ ...viteConfig(), build: { outDir: 'client' } })
+  await buildApp({ outDir: 'client' })
   const css = await cssOf('client')
   const [mark] = /data-v-\w+|\.[\w-]+/.exec(await cssOf(`node_modules/${pkg.name}/dist`)) ?? []
   if (mark && !css.includes(mark))
-    throw new Error(
-      'The styles of your package did not arrive in the app.\nDoes the README import the CSS file? And does "sideEffects" in package.json name it?',
-    )
+    throw new Error('The styles of your package did not arrive in the app. Your README has to import the CSS file.')
 
   const browser = await chromium.launch()
   try {
@@ -265,13 +273,22 @@ function elementsChangedByCss() {
   return tags.filter((_, i) => withCss[i] !== without[i])
 }
 
-function viteConfig() {
-  return {
-    root: project,
-    configFile: false,
-    logLevel: 'error',
-    plugins: [vue()],
-    define: { __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true' },
+/** Builds the app with Vite. If that fails, the error has only the lines that matter. */
+async function buildApp(options) {
+  const define = { __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true' }
+  try {
+    await build({ root: project, configFile: false, logLevel: 'silent', plugins: [vue()], define, build: options })
+  } catch (error) {
+    const lines = error.message
+      .replaceAll(`${project}${sep}`, '')
+      .split('\n')
+      .map((line) => line.trim())
+    throw new Error(
+      lines
+        .filter((line) => line && !/^(Build failed|\[\w+:|Caused by|at )/.test(line))
+        .slice(0, 5)
+        .join('\n'),
+    )
   }
 }
 
@@ -312,7 +329,9 @@ function tool(path) {
 function npm(cwd, ...args) {
   const cli = process.env.npm_execpath
   if (!cli?.endsWith('npm-cli.js')) throw new Error('Start this with "npm run test:package".')
-  return run(cwd, [cli, ...args, '--no-audit', '--no-fund', '--ignore-scripts=false', '--loglevel=error'])
+  // "npm publish --dry-run" hands its --dry-run down to every npm that it starts, also to this one.
+  const always = ['--dry-run=false', '--ignore-scripts=false', '--no-audit', '--no-fund', '--loglevel=error']
+  return run(cwd, [cli, ...args, ...always])
 }
 
 function node(...args) {
@@ -330,7 +349,8 @@ function run(cwd, args) {
         .split(/\r?\n/)
         .filter((line) => line.trim() && !line.startsWith('> '))
       const errors = lines.filter((line) => /error TS\d+|^\w*Error\b/.test(line))
-      reject(new Error((errors.length ? errors.slice(0, 5) : lines.slice(-5)).join('\n')))
+      const others = lines.filter((line) => !line.startsWith('npm '))
+      reject(new Error((errors.length ? errors.slice(0, 5) : (others.length ? others : lines).slice(-5)).join('\n')))
     })
   })
 }

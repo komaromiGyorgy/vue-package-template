@@ -37,7 +37,7 @@ const name = useId()
         :value="star"
         :aria-label="`${star}/${max}`"
       />
-      <slot name="star" :on="star <= stars">★</slot>
+      <slot name="star" :on="star <= stars">{{ star <= stars ? '★' : '☆' }}</slot>
     </label>
   </fieldset>
 </template>

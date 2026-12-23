@@ -38,7 +38,7 @@ Vue only checks your props in TypeScript. Its build removes the check that runs 
 A slot is better than ten props for icons, colors and texts. Tell it what's going on, so your users can react:
 
 ```vue
-<slot name="star" :on="star <= stars">★</slot>
+<slot name="star" :on="star <= stars">{{ star <= stars ? '★' : '☆' }}</slot>
 ```
 
 What's between the tags is what people see if they bring nothing.
@@ -71,5 +71,7 @@ In Nuxt, your component runs on a server first. There's no `window` and no `docu
 Use real buttons, inputs and links. They can do more than you'd think. The stars here are five radio buttons, so the arrow keys work, and I didn't write a line for it.
 
 If you want to hide one, don't use `display: none`. That takes it away from the keyboard too. Make it transparent, and put it over what people see.
+
+Don't say anything only with a color. The chosen stars are filled and the others are empty, so you see it without colors too.
 
 This is also why the tests run in a real browser. A fake one doesn't have arrow keys like that.

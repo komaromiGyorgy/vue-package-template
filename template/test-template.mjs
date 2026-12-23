@@ -81,7 +81,7 @@ const MISTAKES = [
   },
   {
     name: '`sideEffects` is `false`',
-    users: 'No styles in production',
+    users: 'No styles, if they build with webpack',
     noticed: ['test:package'],
     change: (edit) =>
       edit.json('package.json', (pkg) => {

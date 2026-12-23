@@ -25,7 +25,7 @@ This is the part that your users get to feel. The commands under `scripts` are o
 | `type` | Says that your `.js` files are ES modules | Node can't load your package |
 | `exports` | Lists what people can import. The rest is private, so you can rename it any time | `"./style.css" is not exported` |
 | `files` | Lists what goes into the package. README, LICENSE and package.json always do | They get your tests, but not your component |
-| `sideEffects` | Lets bundlers leave out the components that nobody uses, but never the CSS | No styles in production |
+| `sideEffects` | Lets bundlers leave out the components that nobody uses, but never the CSS | With `false`, webpack leaves out the CSS too |
 | `peerDependencies` | Says which Vue your users need, and that it's theirs | Two Vues in one app, and your component doesn't react |
 | `repository` | Has to be your repository on GitHub | npm refuses the release |
 
