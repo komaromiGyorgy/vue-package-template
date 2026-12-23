@@ -17,7 +17,7 @@ import { build } from 'vite'
 const HINTS = [
   [
     /Cannot find package/,
-    'Your code needs it, so it belongs in "dependencies". Your own tests find it anyway, because it is installed here.',
+    'Your code needs it, so it belongs in "dependencies".\nYour own tests find it anyway, because it is installed here.',
   ],
   [
     /Unknown file extension "\.css"/,
@@ -56,11 +56,12 @@ try {
   if (await step('pack', packAndInstall)) {
     await step('files', listFiles)
     await step('vue', findVue)
-    await step('import', () => namesOf('import'))
-    await step('require', () => namesOf('require'))
+    // If nobody can import it, the others would only say the same again.
+    const loads = await step('import', () => namesOf('import'))
+    if (loads) await step('require', () => namesOf('require'))
     if (await step('README', saveApp)) {
       await step('types', checkTypes)
-      if (await step('server', renderOnServer)) await step('browser', openInBrowser)
+      if (loads && (await step('server', renderOnServer))) await step('browser', openInBrowser)
     }
   }
   console.log(failed ? '\nDo not publish this yet.' : '\nThis works for somebody who only has your package and Vue.')
@@ -312,9 +313,8 @@ async function step(name, work) {
   } catch (error) {
     failed = true
     const hint = HINTS.find(([sign]) => sign.test(error.message))?.[1]
-    console.log(
-      `${styleText('red', '✗')} ${name.padEnd(8)} ${[...error.message.split('\n'), ...(hint ? [hint] : [])].join('\n           ')}`,
-    )
+    const text = [error.message.replace(/^Error \[\w+\]: /gm, ''), ...(hint ? [hint] : [])].join('\n')
+    console.log(`${styleText('red', '✗')} ${name.padEnd(8)} ${text.replaceAll('\n', '\n           ')}`)
   }
 }
 

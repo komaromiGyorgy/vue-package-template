@@ -10,6 +10,9 @@ For example, your component uses `window` too early. Then you get this:
 ✓ pack     my-package-1.2.0.tgz, installed in an empty project with Vue 3.5.2
 ✓ files    7 files, and all of them belong there
 ✓ vue      only one, and it is the one from the app
+✓ import   my-package: StarRating
+✓ require  my-package: StarRating
+✓ README   one example, put into a small app
 ✓ types    right, for bundlers like Vite and for Node
 ✗ server   ReferenceError: window is not defined
            There is no browser on a server. Move that code into onMounted().
@@ -108,4 +111,4 @@ And these tools. Each command finds something that the others don't:
 
 Claude Code wrote most of it, and I decided what goes in. The license is MIT, and `npm run setup` puts your name there, because the package is yours.
 
-No Vue? Then you want [ts-package-template](https://github.com/komaromiGyorgy/ts-package-template).
+For a package without Vue there's [ts-package-template](https://github.com/komaromiGyorgy/ts-package-template).
