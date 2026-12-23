@@ -46,7 +46,7 @@ const MISTAKES = [
     name: "Vue is in your package, because it isn't `external`",
     users: "`Cannot read properties of null (reading 'ce')`",
     noticed: ['test:package'],
-    change: (edit) => edit('vite.config.ts', (code) => code.replace("external: ['vue']", 'external: []')),
+    change: (edit) => edit('vite.config.ts', (code) => code.replace("external = ['vue']", 'external = []')),
   },
   {
     name: 'Vue is in `dependencies`',

@@ -30,7 +30,7 @@
   },
   "scripts": {
     "setup": "node template/setup.mjs",
-    "dev": "vite playground --config vite.config.ts",
+    "dev": "vite playground --config vite.config.ts --open",
     "check": "npm run lint && npm run types && npm test && npm run test:package",
     "lint": "eslint . --max-warnings 0",
     "types": "vue-tsc",

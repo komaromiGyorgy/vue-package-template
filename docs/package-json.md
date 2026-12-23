@@ -25,7 +25,7 @@ This is the part that your users get to feel. The commands under `scripts` are o
 | `type` | Says that your `.js` files are ES modules | Node can't load your package |
 | `exports` | Lists what people can import. The rest is private, so you can rename it any time | `"./style.css" is not exported` |
 | `files` | Lists what goes into the package. README, LICENSE and package.json always do | They get your tests, but not your component |
-| `sideEffects` | Lets bundlers leave out the components that nobody uses, but never the CSS | With `false`, webpack leaves out the CSS too |
+| `sideEffects` | Lets bundlers like Vite leave out the components that nobody uses, but never the CSS | With `false`, webpack leaves out the CSS too |
 | `peerDependencies` | Says which Vue your users need, and that it's theirs | Two Vues in one app, and your component breaks |
 | `repository` | Has to be your repository on GitHub | npm refuses the release |
 
@@ -57,4 +57,4 @@ For the first two, also add it to `external` in vite.config.ts. Otherwise Vite c
 
 - **`vite.config.ts`** is for the build, the playground and the tests.
 - **`tsconfig.json`** checks your code. **`tsconfig.build.json`** writes the types.
-- **`.npmrc`** makes npm wait: it only installs versions that are at least a week old. [In 8 of 10 attacks](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns) the poisoned version was gone by then. npm knows this setting since version 11.10.
+- **`.npmrc`** makes npm wait: it only installs versions that are at least a week old. When somebody hacks a package, the bad version is usually gone by then, [in 8 of 10 attacks](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns). npm knows this setting since version 11.10.

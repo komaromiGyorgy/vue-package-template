@@ -17,7 +17,7 @@ All styles go into the same `style.css`. If somebody only uses one component, th
 
 ## A composable
 
-The same three steps, with a file like `src/useCounter.ts`:
+That's Vue's word for a function like `useCounter()`. The same three steps, with a file like `src/useCounter.ts`:
 
 ```ts
 export { useCounter } from './useCounter.ts'

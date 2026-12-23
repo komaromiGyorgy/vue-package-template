@@ -115,7 +115,7 @@ async function findVue() {
     throw new Error('Your package brings its own Vue. Move "vue" from "dependencies" to "peerDependencies".')
   for (const file of await readdir(join(root, 'dist'), { recursive: true })) {
     if (/\.m?js$/.test(file) && (await readFile(join(root, 'dist', file), 'utf8')).includes('__v_isRef'))
-      throw new Error(`Vue itself is in dist/${file}. Put 'vue' under "external" in vite.config.ts.`)
+      throw new Error(`Vue itself is in dist/${file}. Add 'vue' to "external" in vite.config.ts.`)
   }
   return 'only one, and it is the one from the app'
 }
@@ -197,7 +197,7 @@ async function checkTypes() {
     node(tool('vue-tsc/bin/vue-tsc.js')),
     node(tool('typescript/bin/tsc'), '-p', 'tsconfig.node.json'),
   ])
-  return 'right, for bundlers and for Node'
+  return 'right, for bundlers like Vite and for Node'
 }
 
 /** Builds the app for a server, and renders it there. */
@@ -237,7 +237,7 @@ async function openInBrowser() {
   } finally {
     await browser.close()
   }
-  return 'takes over the page from the server, with its styles and without a warning'
+  return 'opens the page from the server, with its styles and without a warning'
 }
 
 /** Runs in the page. Which plain elements, outside of the app, look different because of the CSS? */

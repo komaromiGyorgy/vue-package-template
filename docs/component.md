@@ -18,7 +18,7 @@ In your own app you know everything around a component. In a package you don't: 
   ```
 
 - **Don't change what came in.** If a prop is an object, it belongs to your user. Send an event instead. The linter notices this one.
-- **Don't write words into the component.** Not everybody speaks English. Take them as a prop or a slot, like `label` here.
+- **Don't write words into the component,** not even "on" and "off". Not everybody speaks English. Take them as a prop or a slot, like `label` here.
 
 Vue only checks your props in TypeScript. Its build removes the check that runs in the browser, so somebody who writes plain JavaScript gets no warning if they forget one.
 
@@ -68,7 +68,9 @@ In Nuxt, your component runs on a server first. There's no `window` and no `docu
 
 ## Keyboard and screen readers
 
-Use real buttons, inputs and links. They can do more than you'd think. The stars here are five radio buttons, so the arrow keys work, and I didn't write a line for it.
+Use real buttons, inputs and links, because browsers and screen readers know them already. The stars here are five radio buttons, so the arrow keys work, and I didn't write a line for it.
+
+Sometimes HTML doesn't have what you need, like tabs or a switch. The W3C has [a page for each of them](https://www.w3.org/WAI/ARIA/apg/patterns/). It says which keys people expect, and what a screen reader has to know.
 
 If you want to hide one, don't use `display: none`. That takes it away from the keyboard too. Make it transparent, and put it over what people see.
 

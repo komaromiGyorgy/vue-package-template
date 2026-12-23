@@ -26,7 +26,7 @@ If TypeScript notices something, the package can't be built either. So `test:pac
 
 ## How to read this
 
-- **Most of them look fine on your computer.** Your tests use the files in `src/`, there's always a browser, and there's only one Vue. For your users that isn't sure.
+- **Most of them look fine on your computer.** Your tests use the files in `src/`, there's always a browser, and there's only one Vue. Your users may not have that.
 - **I picked these mistakes.** They happen to real packages, but the numbers don't say how often.
 - **They run again after every change.** The code for it is in [test-template.mjs](../template/test-template.mjs). If one of them gets through, the run on GitHub fails.
 

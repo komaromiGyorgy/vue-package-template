@@ -2,24 +2,26 @@
 
 A starting point for your own Vue component on npm. It has the build, the tests and the release, and a guide for each step.
 
-One thing is different here: **your README is a test.** Before you publish, `npm run test:package` packs your package, installs it in an empty project, and builds a small app from the example in your README. The app runs on a server first, like in Nuxt, and then in a real browser. So you see what your users will see:
+**It also tests your README.** Before you publish, `npm run test:package` packs your package, installs it in an empty project, and builds a small app from the example in your README. The app runs on a server first, like in Nuxt, and then in a real browser.
+
+For example, your component uses `window` too early. Then you get this:
 
 ```
 ✓ pack     my-package-1.2.0.tgz, installed in an empty project with Vue 3.5.2
 ✓ files    7 files, and all of them belong there
 ✓ vue      only one, and it is the one from the app
-✓ types    right, for bundlers and for Node
+✓ types    right, for bundlers like Vite and for Node
 ✗ server   ReferenceError: window is not defined
            There is no browser on a server. Move that code into onMounted().
 
 Do not publish this yet.
 ```
 
-The normal tests of this component were all green.
+Lint, types and the normal tests are all green in that case.
 
-I broke the template in 15 ways like this, one at a time. Lint, types and tests noticed 3 of them. The other 12 only showed up in the small app. [Here are all 15](docs/mistakes.md), with what your users would get.
+I made 15 mistakes in this template, one at a time, to see what notices them. Lint, types and tests found 3. The other 12 only showed up in the small app. [Here are all 15](docs/mistakes.md), with what your users would get.
 
-One of them was my own. I had promised that the template works with Vue 3.5.0, and the check said no: the types need 3.5.2.
+One of them really happened to me. I had promised that the template works with Vue 3.5.0, but its types need 3.5.2.
 
 ## Make your package
 
@@ -38,19 +40,19 @@ You need [Node](https://nodejs.org) 22.13 or newer, git, and a GitHub account.
 
    npm may warn you about vulnerabilities. They're in a helper of the test tools, and nothing of that goes into your package.
 
-3. **Make it yours.** This asks for a name, one sentence about it, and who you are. It writes that everywhere, and deletes what only the template needs.
+3. **Make it yours.** This asks for the name, one sentence about it, your own name and the repository. It writes them everywhere, and deletes what only the template needs.
 
    ```sh
    npm run setup
    ```
 
-4. **Write your component** in `src/`. This opens a small page with it, and the page changes while you type:
+4. **Write your component.** The example is in `src/`, `test/`, `playground/` and the README. Put your own in its place. This opens a small page with it, and the page changes while you type:
 
    ```sh
    npm run dev
    ```
 
-5. **Check everything.** GitHub does the same for every push.
+5. **Check everything.** GitHub does the same when you push to `main`, and for every pull request.
 
    ```sh
    npm run check
@@ -60,7 +62,7 @@ You need [Node](https://nodejs.org) 22.13 or newer, git, and a GitHub account.
 
 ## What's in it
 
-One small component, so you can see how things fit together. Delete it when you have your own.
+One small component, so you can see how things fit together:
 
 <img src="docs/star-rating.png" width="360" alt="How was the soup? Three of five stars are chosen.">
 
@@ -78,7 +80,7 @@ const stars = ref(3)
 </template>
 ```
 
-And these tools. Each command is here because it notices a mistake that the others miss:
+And these tools. Each command finds something that the others don't:
 
 | Command | Tool | Notices, for example |
 |---|---|---|
@@ -95,13 +97,13 @@ And these tools. Each command is here because it notices a mistake that the othe
 - **[Publish it](docs/publish.md)**: the first version by hand, and every later one from GitHub, without a token.
 - **[package.json, line by line](docs/package-json.md)**: what each line does, and what happens without it.
 - **[15 mistakes](docs/mistakes.md)**: what your users get, and who notices.
-- **[Change it](docs/change-it.md)**: a second component, a composable, Prettier, TypeScript 7. Also why some of it isn't in here.
+- **[Change it](docs/change-it.md)**: a second component, your own `use…()` function, Prettier, TypeScript 7. Also why some of it isn't in here.
 
 ## Good to know
 
 - It's for Vue 3.5.2 and newer. I also tried the example in a real Nuxt 4.7 app.
 - It uses TypeScript 6. Vue's type checker doesn't work with TypeScript 7 yet. For your users it makes no difference.
-- The release goes the way [npm's docs](https://docs.npmjs.com/trusted-publishers) describe it. I tested it up to the upload, but I haven't published a real package with it yet.
+- The release works the way [npm's docs](https://docs.npmjs.com/trusted-publishers) describe it. I tried all of it except the upload to npm, because I haven't published a real package with it yet.
 - GitHub tests the template on Linux, Windows and macOS.
 
 Claude Code wrote most of it, and I decided what goes in. The license is MIT, and `npm run setup` puts your name there, because the package is yours.
